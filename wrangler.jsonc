@@ -1,0 +1,12 @@
+{
+  // Prism TV Watch Party relay. Deploy with the "Deploy to Cloudflare" button in README.md, or `npx wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prism-watch-party",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomObject" }]
+  },
+  // SQLite storage: the only kind Cloudflare's free plan offers
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject"] }]
+}
